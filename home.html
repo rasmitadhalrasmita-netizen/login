@@ -1,0 +1,11 @@
+<div class="card">
+    <h2>Welcome Home!</h2>
+    <p id="userDisplay"></p>
+    <button onclick="Auth.logout()">Logout</button>
+</div>
+<script src="auth.js"></script>
+<script>
+    Auth.checkAccess(); // Restrict access if not logged in
+    const user = JSON.parse(localStorage.getItem("user"));
+    document.getElementById('userDisplay').innerText = `Hello, ${user.name} (${user.email})`;
+</script>
